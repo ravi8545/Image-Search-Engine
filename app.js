@@ -2,7 +2,7 @@ const searchForm = document.getElementById("search-form");
 const searchBox = document.getElementById("search-box");
 const searchResult = document.getElementById("search-result");
 const showMoreBtn = document.getElementById("show-more-btn");
-
+const btnGroup = document.querySelector(".btn-group");
 let keyword = "birds";
 let page = 1;
 const accessKey = "QaMbBAeRTf3EYFUPltmbVjezwrS79lM_tuwQx-ouzec";
@@ -29,6 +29,9 @@ async function searchImage(params) {
     searchResult.appendChild(imageLink);
   });
   showMoreBtn.style.display = "block";
+  btnGroup.style.display = "block";
+  btnGroup.style.display = "flex";
+  btnGroup.style.alignItems = "center";
 }
 searchForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -39,3 +42,15 @@ showMoreBtn.addEventListener("click", () => {
   page++;
   searchImage();
 });
+
+function pages(val) {
+  page = val;
+}
+
+for (let i = 1; i <= 6; i++) {
+  document.querySelector(`#btn-${i}`).addEventListener("click", () => {
+    searchResult.innerHTML = "";
+    pages(i);
+    searchImage();
+  });
+}
